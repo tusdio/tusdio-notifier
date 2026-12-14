@@ -1,0 +1,34 @@
+name: TUSDIO push checker
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"      # GitHub may delay this by a few minutes
+  workflow_dispatch:
+    inputs:
+      test_push:
+        description: "Send a test notification to my devices"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tusdio-checker
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node check.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TEST_PUSH: ${{ inputs.test_push }}

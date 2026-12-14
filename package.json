@@ -1,0 +1,9 @@
+{
+  "name": "tusdio-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free GitHub Actions checker that sends TUSDIO owner push notifications",
+  "main": "check.js",
+  "scripts": { "start": "node check.js" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}
